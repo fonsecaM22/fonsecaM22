@@ -1,0 +1,368 @@
+/* ==============================
+   HOT COLLECTIONS SECTION
+================================ */
+
+#section-collections {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+#section-collections .text-center {
+  margin-bottom: 35px;
+}
+
+/* ==============================
+   CAROUSEL
+================================ */
+
+.collections-slider {
+  position: relative;
+  padding: 0 25px;
+}
+
+.collections-slider .slick-list {
+  overflow: hidden;
+}
+
+.nft-slide {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* ==============================
+   COLLECTION CARD
+   Height is automatic: banner (16:9) + avatar overlap + text.
+   No min-height, so the card shrinks or grows with its width.
+================================ */
+
+.nft_coll {
+  position: relative;
+  background: #fff;
+  border: 1px solid #e2e2e2;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.nft_coll:hover {
+  transform: translateY(-4px);
+}
+
+/* ==============================
+   MAIN COLLECTION IMAGE
+================================ */
+
+.nft_wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.nft_wrap a {
+  display: block;
+  height: 100%;
+}
+
+.nft_wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==============================
+   AUTHOR PROFILE IMAGE
+   Sits in normal flow and is pulled up by half its height,
+   so it stays centered on the banner edge at any banner size.
+================================ */
+
+.nft_coll_pp {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin: -28px auto 0;
+  z-index: 3;
+}
+
+.nft_coll_pp a {
+  display: block;
+}
+
+.nft_coll_pp img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: #fff;
+  box-sizing: border-box;
+  display: block;
+}
+
+/* Verified badge */
+
+.verified {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 20px;
+  height: 20px;
+  background: #8055e8;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.verified svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ==============================
+   COLLECTION DETAILS
+================================ */
+
+.nft_coll_info {
+  padding: 12px 10px 22px;
+}
+
+.nft_coll_info a {
+  text-decoration: none;
+}
+
+.nft_coll_info h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #17172b;
+  margin: 0 0 4px;
+}
+
+.nft_coll_info span {
+  font-size: 15px;
+  color: #777;
+}
+
+/* ==============================
+   CAROUSEL ARROWS
+
+   slick-theme.css styles these with single-class selectors
+   (.slick-prev, .slick-prev:before, ...). Prefixing every rule with
+   .collections-slider adds one class of specificity, and this file is
+   imported after slick-theme.css, so these rules win without !important.
+================================ */
+
+.collections-slider .slick-prev,
+.collections-slider .slick-next {
+  top: 50%;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid #d8d8d8;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* container padding (25) + slide padding (10) = 35px to the card edge;
+   35 - 22 (half the arrow) puts the arrow's center on the card's edge */
+.collections-slider .slick-prev {
+  left: 13px;
+}
+
+.collections-slider .slick-next {
+  right: 13px;
+}
+
+.collections-slider .slick-prev:before,
+.collections-slider .slick-next:before,
+.collections-slider .slick-prev:hover:before,
+.collections-slider .slick-next:hover:before,
+.collections-slider .slick-prev:focus:before,
+.collections-slider .slick-next:focus:before {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  color: #000;
+  opacity: 1;
+}
+
+.collections-slider .slick-prev:before {
+  content: "\276E"; /* ❮ */
+}
+
+.collections-slider .slick-next:before {
+  content: "\276F"; /* ❯ */
+}
+
+.collections-slider .slick-prev:hover,
+.collections-slider .slick-next:hover,
+.collections-slider .slick-prev:focus,
+.collections-slider .slick-next:focus {
+  background: #f5f5f5;
+  color: #000;
+}
+
+.collections-slider .slick-prev:focus-visible,
+.collections-slider .slick-next:focus-visible {
+  outline: 2px solid #8055e8;
+  outline-offset: 2px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .collections-slider .slick-prev,
+  .collections-slider .slick-next {
+    width: 40px;
+    height: 40px;
+  }
+
+  .collections-slider .slick-prev {
+    left: 15px;
+  }
+
+  .collections-slider .slick-next {
+    right: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-slider {
+    padding: 0 20px;
+  }
+
+  .nft-slide {
+    padding: 8px;
+  }
+
+  /* 20 + 8 = 28px to the card edge; 28 - 20 = 8px */
+  .collections-slider .slick-prev {
+    left: 8px;
+  }
+
+  .collections-slider .slick-next {
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nft_coll {
+    transition: none;
+  }
+}
+
+/* ==============================
+   SKELETON LOADING STATE
+   Reuses .nft-slide / .nft_coll / .nft_wrap / .nft_coll_pp / .nft_coll_info,
+   so the placeholder cards are the same size as the real ones.
+================================ */
+
+/* Slides sit in a row like slick's track does */
+.collections-skeleton {
+  display: flex;
+}
+
+.collections-skeleton .nft-slide {
+  flex: 0 0 25%;
+  min-width: 0;
+}
+
+/* Shimmer */
+.skeleton {
+  background-color: #ececf1;
+  background-image: linear-gradient(
+    90deg,
+    #ececf1 0%,
+    #f6f6f9 50%,
+    #ececf1 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-banner {
+  width: 100%;
+  height: 100%;
+}
+
+.skeleton-avatar {
+  width: 56px;
+  height: 56px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.skeleton-title {
+  width: 60%;
+  height: 20px;
+  margin: 0 auto 8px;
+  border-radius: 6px;
+}
+
+.skeleton-code {
+  width: 35%;
+  height: 16px;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+/* Placeholder cards don't lift on hover */
+.collections-skeleton .nft_coll:hover {
+  transform: none;
+}
+
+/* Match the slide counts used in the slider's responsive settings */
+@media (max-width: 1024px) {
+  .collections-skeleton .nft-slide {
+    flex-basis: 33.3333%;
+  }
+
+  .collections-skeleton .nft-slide:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .collections-skeleton .nft-slide {
+    flex-basis: 50%;
+  }
+
+  .collections-skeleton .nft-slide:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .collections-skeleton .nft-slide {
+    flex-basis: 100%;
+  }
+
+  .collections-skeleton .nft-slide:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
