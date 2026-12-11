@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import AuthorImage from "../../images/author_thumbnail.jpg";
 import { useEffect, useState } from "react";
 
+
 const API_URL = "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers";
 
 const SkeletonSeller = () => {
